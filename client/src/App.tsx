@@ -6,6 +6,15 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 
+/**
+ * Design Philosophy: Minimalist Luxury
+ * - Light theme by default (off-white background with dark text)
+ * - Clean, spacious layouts with generous whitespace
+ * - Refined typography with clear visual hierarchy
+ * - Asymmetric card placement for visual interest
+ * - Subtle interactions and hover effects
+ * - Black and off-white color palette
+ */
 
 function Router() {
   return (
@@ -18,18 +27,10 @@ function Router() {
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <Router />
